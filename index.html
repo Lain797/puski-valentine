@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Puski ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-color: #ffe6e6;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 500px; /* Fixed width for better text wrapping */
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Styling for the initial question */
+        .question-text {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-group {
+            position: relative;
+            height: 60px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            margin: 0 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+            background-color: #ff3355;
+        }
+
+        #noBtn {
+            background-color: #f1f1f1;
+            color: #333;
+            position: relative;
+        }
+
+        /* --- NEW STYLES FOR THE MESSAGE --- */
+        #success-message {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 1s ease-in; /* Fade in effect */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #success-message h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            color: #ff4d6d;
+            margin-bottom: 15px;
+        }
+
+        .message-body {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #444;
+            text-align: left; /* Easier to read */
+            background-color: #fff0f3; /* Light pink background */
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed #ffccd5;
+        }
+
+        .message-part {
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .highlight {
+            color: #ff4d6d;
+            font-weight: 600;
+        }
+
+        .signature {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.2rem;
+            text-align: right;
+            margin-top: 15px;
+            color: #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="gif-container" id="mainImage">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNWRpdmExcHJ4b2Z6c2Z4eWw0d205b3V1Zmx3MXAwN2J3YnZlYnR1ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute bear">
+    </div>
+
+    <h1 id="mainTitle">Hey Puski...</h1>
+    <p class="question-text" id="subTitle">Will you be my Valentine? 🌹</p>
+
+    <div class="btn-group">
+        <button id="yesBtn">Yes! ❤️</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <div id="success-message">
+        <h2>Yay! I knew it! ❤️</h2>
+
+        <div class="message-body">
+            <span class="message-part">
+                I WANT TO BE WITH YOU <span class="highlight">SOOOO MUCH</span> ON THIS DAY :3 but I can't :(((
+            </span>
+
+            <span class="message-part">
+                So I hope we can watch some cute romance movie-anime, have fun, play games and goon :3
+            </span>
+
+            <span class="message-part">
+                Btw, you are the <span class="highlight">prettiest girl</span> I have ever met and I am so, so happy that I can spend this day with you no matter what.
+            </span>
+
+            <span class="message-part">
+                You are my muse, inspiration, lifetime partner, and the wisest woman with an <span class="highlight">incredible personality</span> ;3
+            </span>
+
+            <div class="signature">
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const mainTitle = document.getElementById('mainTitle');
+    const subTitle = document.getElementById('subTitle');
+    const mainImage = document.querySelector('#mainImage img');
+    const btnGroup = document.querySelector('.btn-group');
+    const successMessage = document.getElementById('success-message');
+
+    // Logic for the "Yes" Button
+    yesBtn.addEventListener('click', () => {
+        // Trigger Confetti
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+
+        // Change the UI
+        mainTitle.style.display = 'none';
+        subTitle.style.display = 'none';
+        btnGroup.style.display = 'none';
+
+        // Change the image to a happy dance
+        mainImage.src = "https://media.giphy.com/media/T86i6yDyOYz7J6dPhf/giphy.gif";
+
+        // Show success message
+        successMessage.style.display = 'block';
+
+        // Continuous confetti for a few seconds
+        let duration = 3 * 1000;
+        let animationEnd = Date.now() + duration;
+        let defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+        let interval = setInterval(function() {
+            let timeLeft = animationEnd - Date.now();
+
+            if (timeLeft <= 0) {
+                return clearInterval(interval);
+            }
+
+            let particleCount = 50 * (timeLeft / duration);
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+        }, 250);
+    });
+
+    // Logic to make the "No" button run away
+    noBtn.addEventListener('mouseover', () => {
+        const container = document.querySelector('.container');
+        const containerRect = container.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+
+        const i = Math.floor(Math.random() * (window.innerWidth - btnRect.width));
+        const j = Math.floor(Math.random() * (window.innerHeight - btnRect.height));
+
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = i + 'px';
+        noBtn.style.top = j + 'px';
+    });
+
+    // Support for mobile touch
+    noBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        const i = Math.floor(Math.random() * (window.innerWidth - 100));
+        const j = Math.floor(Math.random() * (window.innerHeight - 50));
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = i + 'px';
+        noBtn.style.top = j + 'px';
+    });
+
+</script>
+</body>
+</html>
